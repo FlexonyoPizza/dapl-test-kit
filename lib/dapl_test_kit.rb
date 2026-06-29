@@ -1,0 +1,1 @@
+require_relative 'dapl_test_kit/dapl_test_suite'

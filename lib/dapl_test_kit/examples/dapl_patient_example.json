@@ -1,0 +1,71 @@
+{
+  "resourceType" : "Patient",
+  "id" : "de-identified-example",
+  "meta" : {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/StructureDefinition/instance-name",
+      "valueString" : "De-identified Patient Example"
+    },
+    {
+      "url" : "http://hl7.org/fhir/StructureDefinition/instance-description",
+      "valueMarkdown" : "This is a patient example for the de-identified Patient Profile*."
+    }],
+    "profile" : ["http://hl7.org/fhir/us/dapl/StructureDefinition/dapl-deidentified-patient"]
+  },
+  "extension" : [{
+    "extension" : [{
+      "url" : "ombCategory",
+      "valueCoding" : {
+        "system" : "urn:oid:2.16.840.1.113883.6.238",
+        "code" : "2106-3",
+        "display" : "White"
+      }
+    },
+    {
+      "url" : "detailed",
+      "valueCoding" : {
+        "system" : "urn:oid:2.16.840.1.113883.6.238",
+        "code" : "2108-9",
+        "display" : "European"
+      }
+    },
+    {
+      "url" : "text",
+      "valueString" : "White"
+    }],
+    "url" : "http://hl7.org/fhir/us/core/StructureDefinition/us-core-race"
+  },
+  {
+    "extension" : [{
+      "url" : "ombCategory",
+      "valueCoding" : {
+        "system" : "urn:oid:2.16.840.1.113883.6.238",
+        "code" : "2135-2",
+        "display" : "Hispanic or Latino"
+      }
+    },
+    {
+      "url" : "text",
+      "valueString" : "Hispanic or Latino"
+    }],
+    "url" : "http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity"
+  },
+  {
+    "url" : "http://hl7.org/fhir/us/dapl/StructureDefinition/dapl-sex-extension",
+    "valueCode" : "F"
+  },
+  {
+    "url" : "http://hl7.org/fhir/us/dapl/StructureDefinition/dapl-age-extension",
+    "valueQuantity" : {
+      "value" : 36,
+      "unit" : "yr",
+      "system" : "http://unitsofmeasure.org",
+      "code" : "a"
+    }
+  }],
+  "active" : true,
+  "gender" : "female",
+  "address" : [{
+    "postalCode" : "03600"
+  }]
+}
