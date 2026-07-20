@@ -5,78 +5,45 @@ An [Inferno](https://github.com/inferno-framework/inferno-core) test kit for the
 
 ## What it tests
 
-DAPL defines the profiles used to represent **de-identified and anonymized** resources — the output of
+DAPL defines the profiles used to represent **de-identified and anonymized** resources - the output of
 the DARTS de-identification/anonymization services. This kit validates **individual resource
-conformance** against the 18 DAPL profiles, with no live server required:
+conformance** against the 18 DAPL profiles:
 
-- **17 individual resource profiles** — Patient, Condition, Encounter, Coverage, Procedure,
+- **17 individual resource profiles** - Patient, Condition, Encounter, Coverage, Procedure,
   Immunization, three Observation variants (lab / income / clinical-result), and the rest.
-- **1 MeasureReport profile** — `dapl-anonymized-dataset`, the aggregate "summary" produced by
-  `$anonymize` (despite the name, it is a **MeasureReport**, not a Bundle).
+- **1 MeasureReport profile** - `dapl-anonymized-dataset`, the aggregate "summary" produced by
+  `$anonymize`
 
 The three Observation profiles are discriminated via `meta.profile`.
 
-### Two input modes
+### Two groups
 
-- **Resource Collection (Bundle) Tests** — paste one FHIR `Bundle` (e.g. a DARTS `de-identifiedData`
-  response, or the IG's `dapl-deidentified-bundle` example). Entries are exploded and each is validated
-  against its DAPL profile.
-- **Individual Resource Tests** — paste one resource at a time (raw JSON or a URL), per type.
-
-DAPL defines no Bundle *profile*, so the Bundle wrapper itself is only checked to be a Bundle; the
-real validation is per-resource.
-
-### Relationship to other kits
-
-This kit is the **foundational** resource-validation layer of the de-identified-submission pipeline:
-**DARTS** (operations) → **DAPL** (individual resource conformance — this kit) → **UDS+** (manifest /
-submission to HRSA). Its `:dapl_resource_validation_group` is **reused**: the DARTS Test Kit composes it
-to validate operation output, and the UDS+ Test Kit can reuse it on the receiver side. DAPL therefore
-depends only on `inferno_core` — DARTS and UDS+ depend on it, not the reverse.
-
-## Architecture (data-driven)
-
-A single profile table, [dapl_profiles.rb](lib/dapl_test_kit/dapl_profiles.rb), drives test generation:
-[dapl_resource_validation_group.rb](lib/dapl_test_kit/groups/dapl_resource_validation_group.rb) loops
-the table and generates one validate row per profile, each reading the shared `scratch[:dapl_resources]`
-collection. The collection and individual groups populate that collection (Bundle explode / per-type
-inputs) and then compose the validation group. Adding a profile = one row in the table.
+- **Resource Collection (Bundle) Tests** - paste one FHIR `Bundle` (e.g. a DARTS `de-identifiedData`
+  response, or the IG's `dapl-deidentified-bundle` example). Each resource found in the bundle will be validated against its DAPL profile.
+- **Individual Resource Tests** - paste one resource at a time (raw JSON or a URL), per type.
 
 ## Getting Started (local Ruby)
 
-```sh
-bundle install
-bundle exec inferno migrate
-bundle exec inferno services start   # starts the FHIR validator + Redis
-bundle exec inferno start            # then open http://localhost:4567
-```
+[Set up Environment](https://inferno-framework.github.io/docs/getting-started/#:~:text=changes%20take%20effect.-,Set%20Up%20Environment,-Install%20Docker.)
 
-Select the **DAPL Test Kit** suite, open a group, paste a Bundle or an individual resource (or a URL),
-and run.
+Select the **DAPL Test Kit** suite, open a group, paste a Bundle or an individual resource,
+and run. 
 
-### IG packages for validation
+You can find example payloads to test with directly from the [DAPL fhir IG Artifacts Page](https://build.fhir.org/ig/HL7/fhir-dapl/artifacts.html#:~:text=sex%20of%20Patients.-,Example%3A%20Example%20Instances,-These%20are%20example)
 
-The validator loads `hl7.fhir.us.dapl#1.0.0-ballot` (see `igs(...)` in
-[dapl_test_suite.rb](lib/dapl_test_kit/dapl_test_suite.rb)). US Core profiles referenced by DAPL (e.g.
-`us-core-race`) are resolved as a declared dependency of the DAPL package. If a ballot package fails to
-resolve from the public registry, vendor its `.tgz` into `lib/dapl_test_kit/igs/` and reference it,
-e.g. `igs 'igs/hl7.fhir.us.dapl.tgz'`.
+### Providing Feedback and Reporting Issues
 
-## Example payloads
+We welcome feedback on the tests, including but not limited to the following areas:
 
-Published, conformant IG examples live in [lib/dapl_test_kit/examples/](lib/dapl_test_kit/examples/) and
-are served at `…/custom/dapl/examples/<name>` — a 20-entry collection Bundle, a de-identified Patient,
-and the anonymized-dataset MeasureReport. See that directory's README for negative-testing tips.
+- Validation logic, such as potential bugs and unexpected failures.
+- Requirements coverage, such as requirements that have been missed and tests that necessitate features that the IG does not require.
+- User experience, such as confusing or missing information in the test UI.
 
 ## Verifying test kit logic
 
 ```sh
 bundle exec rspec
 ```
-
-## Documentation
-- [Inferno documentation](https://inferno-framework.github.io/docs/)
-- [DAPL IG](https://build.fhir.org/ig/HL7/fhir-dapl/) · [DARTS IG](https://build.fhir.org/ig/HL7/fhir-darts/)
 
 ## License
 Copyright 2026

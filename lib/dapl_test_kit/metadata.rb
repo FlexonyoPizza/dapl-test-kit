@@ -36,6 +36,5 @@ module DAPLTestKit
     version VERSION
     maturity 'Low'
     authors ['leon11']
-    # repo 'TODO'
   end
 end

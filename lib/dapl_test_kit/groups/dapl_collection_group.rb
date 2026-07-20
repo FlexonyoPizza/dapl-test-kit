@@ -14,14 +14,18 @@ module DAPLTestKit
       IG's `dapl-deidentified-bundle` example. Its entries are exploded into the shared collection so
       each contained resource is validated against its DAPL profile in the rows that follow.
 
+      The input may also be an operation-style `Parameters` wrapper (e.g. a DARTS `$de-identify`
+      request/response whose `identifiableData` parameter holds the Bundle) - the Bundle is unwrapped
+      automatically.
+
       Note: DAPL has no Bundle *profile* (the `dapl-anonymized-dataset` profile is a MeasureReport,
-      validated as its own row, not the Bundle wrapper), so only that the input is a Bundle is checked
+      validated as its own row, not the Bundle wrapper), so only that a Bundle is present is checked
       here.
     )
 
     input :collection_bundle,
           title: 'DAPL Resource Collection (Bundle)',
-          description: 'A FHIR Bundle of DAPL resources, as raw JSON or an HTTP(S) URL.',
+          description: 'A FHIR Bundle of DAPL resources - or a Parameters wrapping one - as raw JSON or an HTTP(S) URL.',
           type: 'textarea',
           optional: true
 
@@ -29,9 +33,11 @@ module DAPLTestKit
       omit_if collection_bundle.blank?, 'No collection Bundle was provided.'
 
       resource = read_fhir_resource(collection_bundle, label: 'DAPL collection Bundle')
-      assert resource.is_a?(FHIR::Bundle), "Expected a Bundle, but got a #{resource.resourceType}."
+      bundle = bundle_from(resource)
+      assert bundle,
+             "Expected a Bundle (or a Parameters wrapping one), but got a #{resource.resourceType}."
 
-      store_bundle_entries(resource)
+      store_bundle_entries(bundle)
       pass "Collected #{(scratch[:dapl_resources] || {}).values.sum(&:size)} resource(s) from the Bundle."
     end
   end
@@ -41,7 +47,7 @@ module DAPLTestKit
     title 'Resource Collection (Bundle) Tests'
     description %(
       Validate many DAPL resources at once from a single FHIR `Bundle` (e.g. a DARTS `de-identifiedData`
-      response or the IG's `dapl-deidentified-bundle` example). The Bundle's entries are exploded, then
+      response or the IG's `dapl-deidentified-bundle` example). The Bundle's entries are dissected, then
       each resource is validated against its individual DAPL profile in the rows that follow.
     )
     run_as_group

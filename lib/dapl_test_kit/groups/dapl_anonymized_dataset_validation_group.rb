@@ -10,7 +10,7 @@ module DAPLTestKit
     id :dapl_anonymized_dataset_validation_group
     title 'DAPL Anonymized Dataset Validation'
     description %(
-      Validates the anonymized dataset — a `dapl-anonymized-dataset` MeasureReport, the aggregate
+      Validates the anonymized dataset - a `dapl-anonymized-dataset` MeasureReport, the aggregate
       output of `$anonymize`. Omits when no MeasureReport was provided.
     )
     run_as_group

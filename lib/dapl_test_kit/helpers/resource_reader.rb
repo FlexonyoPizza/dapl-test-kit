@@ -39,5 +39,15 @@ module DAPLTestKit
         store_resource(entry.resource) if entry.resource.is_a?(FHIR::Model)
       end
     end
+
+    # Return the collection Bundle from either a raw `Bundle` or an operation-style `Parameters`
+    def bundle_from(resource)
+      return resource if resource.is_a?(FHIR::Bundle)
+      return nil unless resource.is_a?(FHIR::Parameters)
+
+      (resource.parameter || [])
+        .map(&:resource)
+        .find { |nested| nested.is_a?(FHIR::Bundle) }
+    end
   end
 end

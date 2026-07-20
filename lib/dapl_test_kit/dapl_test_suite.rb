@@ -53,6 +53,11 @@ module DAPLTestKit
     fhir_resource_validator do
       igs "hl7.fhir.us.dapl##{DAPL_VERSION}"
 
+      # Disabled txServer validation for now
+      validation_context do
+        txServer nil
+      end
+
       exclude_message do |message|
         message.message.match?(/\A\S+: \S+: URL value '.*' does not resolve/) ||
           # DAPL examples (and most test data) use http://example.org/... canonicals as placeholders;
