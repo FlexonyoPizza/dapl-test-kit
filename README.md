@@ -24,14 +24,14 @@ The three Observation profiles are discriminated via `meta.profile`.
 
 ## Getting Started (local Ruby)
 
-[Set up Environment](https://inferno-framework.github.io/docs/getting-started/#:~:text=changes%20take%20effect.-,Set%20Up%20Environment,-Install%20Docker.)
+1. [Set up Environment](https://inferno-framework.github.io/docs/getting-started/#:~:text=changes%20take%20effect.-,Set%20Up%20Environment,-Install%20Docker.)
 
-Select the **DAPL Test Kit** suite, open a group, paste a Bundle or an individual resource,
+2. Select the **DAPL Test Kit** suite, open a group, paste a Bundle or an individual resource,
 and run. 
 
-You can find example payloads to test with directly from the [DAPL fhir IG Artifacts Page](https://build.fhir.org/ig/HL7/fhir-dapl/artifacts.html#:~:text=sex%20of%20Patients.-,Example%3A%20Example%20Instances,-These%20are%20example)
+3. You can find example payloads to test with directly from the [DAPL fhir IG Artifacts Page](https://build.fhir.org/ig/HL7/fhir-dapl/artifacts.html#:~:text=sex%20of%20Patients.-,Example%3A%20Example%20Instances,-These%20are%20example)
 
-### Providing Feedback and Reporting Issues
+## Providing Feedback and Reporting Issues
 
 We welcome feedback on the tests, including but not limited to the following areas:
 
