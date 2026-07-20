@@ -26,10 +26,16 @@ The three Observation profiles are discriminated via `meta.profile`.
 
 1. [Set up Environment](https://inferno-framework.github.io/docs/getting-started/#:~:text=changes%20take%20effect.-,Set%20Up%20Environment,-Install%20Docker.)
 
-2. Select the **DAPL Test Kit** suite, open a group, paste a Bundle or an individual resource,
+2. Select the **DAPL Test Kit** suite, open a group, paste a Bundle or an individual resource (raw JSON or URL),
 and run. 
 
 3. You can find example payloads to test with directly from the [DAPL fhir IG Artifacts Page](https://build.fhir.org/ig/HL7/fhir-dapl/artifacts.html#:~:text=sex%20of%20Patients.-,Example%3A%20Example%20Instances,-These%20are%20example)
+
+### Verifying test kit logic
+
+```sh
+bundle exec rspec
+```
 
 ## Providing Feedback and Reporting Issues
 
@@ -38,12 +44,6 @@ We welcome feedback on the tests, including but not limited to the following are
 - Validation logic, such as potential bugs and unexpected failures.
 - Requirements coverage, such as requirements that have been missed and tests that necessitate features that the IG does not require.
 - User experience, such as confusing or missing information in the test UI.
-
-## Verifying test kit logic
-
-```sh
-bundle exec rspec
-```
 
 ## License
 Copyright 2026
